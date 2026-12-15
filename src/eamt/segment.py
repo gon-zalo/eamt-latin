@@ -1,7 +1,4 @@
-from yasbd import BoundaryDetector
-from pathlib import Path
-
-def _segment(file):
+def _segment(file, BoundaryDetector):
 
     lang = file.stem.split("-")[1]
 
@@ -19,7 +16,7 @@ def _segment(file):
 
     return sentences
 
-def _save(sentences, output, file):
+def _save(sentences, output, file, Path):
 
     output_dir = Path(f"{output}/segments/")
 
@@ -30,13 +27,23 @@ def _save(sentences, output, file):
         for sent in sentences:
             f.write(f"{sent}\n")
 
-def run(input, output):
+def run(input, output): 
+    from yasbd import BoundaryDetector
+    from pathlib import Path
 
     input_ = Path(input)
     if input_.is_file() and input_.name.endswith(".txt"):
         print("Segmenting file")
-        sentences = _segment(file=input_)
-        _save(sentences=sentences, output=output, file=input_)
+        sentences = _segment(
+            file=input_, 
+            BoundaryDetector=BoundaryDetector
+        )
+        _save(
+            sentences=sentences, 
+            output=output, 
+            file=input_,
+            Path=Path
+        )
 
     elif input_.is_dir():
         count = 0
@@ -44,7 +51,15 @@ def run(input, output):
         for element in input_.iterdir():
             if element.is_file() and element.name.endswith(".txt"):
                 count += 1
-                sentences = _segment(element)
-                _save(sentences=sentences, output=output, file=element)
+                sentences = _segment(
+                    element, 
+                    BoundaryDetector=BoundaryDetector
+                )
+                _save(
+                    sentences=sentences, 
+                    output=output, 
+                    file=element,
+                    Path=Path
+                )
                 
         print(f"{count} files segmented")

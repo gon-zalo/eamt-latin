@@ -1,9 +1,4 @@
-# src_file = Path("test/segments-Arcanum_Divinae-la.txt")
-# tgt_file = Path("test/segments-Arcanum_Divinae-es.txt")
-# tgt_file = Path("test/segments-The_Great_Encyclical_Letters_of_Pope_Leo_XIII_Christian_Marriage-en.txt")
-
-def _align(src, tgt, max_align):
-    from bertalign import Bertalign
+def _align(src, tgt, max_align, Bertalign):
 
     src_lines = src.read_text(encoding="utf-8")
     tgt_lines = tgt.read_text(encoding="utf-8")
@@ -40,6 +35,7 @@ def _save(aligned_sents, output, Path, src_lang, tgt_lang, file_name):
 
 def run(src_file, tgt_file, max_align, output):
     from pathlib import Path
+    from bertalign import Bertalign
 
     src = Path(src_file)
     tgt = Path(tgt_file)
@@ -54,7 +50,8 @@ def run(src_file, tgt_file, max_align, output):
         aligned_sents = _align(
             src=src, 
             tgt=tgt,
-            max_align=max_align
+            max_align=max_align,
+            Bertalign=Bertalign
         )
         
         _save(aligned_sents, output, Path, src_lang, tgt_lang, file_name)
@@ -80,7 +77,8 @@ def run(src_file, tgt_file, max_align, output):
                         aligned_sents = _align(
                             src=src_element,
                             tgt=tgt_element,
-                            max_align=max_align
+                            max_align=max_align,
+                            Bertalign=Bertalign
                         )
 
                         _save(aligned_sents, output, Path, src_lang, tgt_lang, file_name)
