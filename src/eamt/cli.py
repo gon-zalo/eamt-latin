@@ -7,8 +7,8 @@ def main():
     subparsers = parser.add_subparsers(required=True, dest="command")
 
     preprocess_ = subparsers.add_parser("preprocess", help="Clean data")
-    preprocess_.add_argument("--input", "-i", required=True)
-    preprocess_.add_argument("--output", "-o", required=True)
+    preprocess_.add_argument("--input", "-i", required=True, help="Directory or file to preprocess. If directory, it will preprocess all files inside it.")
+    preprocess_.add_argument("--output", "-o", required=True, help="Directory in which to save the folder with the preprocessed files.")
 
     segment_ = subparsers.add_parser("segment", help="Segment data with yasbd")
     segment_.add_argument("--input", "-i", required=True, help="Directory or file to segment. If directory, it will segment all files inside it.")
@@ -23,8 +23,7 @@ def main():
     args = parser.parse_args()
 
     if args.command == "preprocess":
-        # preprocess.run(args.input, args.output)
-        print("WIP")
+        preprocess.run(args.input, args.output)
     elif args.command == "segment":
         segment.run(args.input, args.output)
     elif args.command == "align":
